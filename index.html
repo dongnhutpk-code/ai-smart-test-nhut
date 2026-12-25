@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI SMART TEST-Nhựt | Kiểm tra Toán 7 – HK1 (2026–2027)</title>
+<title>AI SMART TEST-Nhựt | Trường THCS Tri Thức – Bản thử nghiệm</title>
 <style>
   :root {
     --bg: #f4f7fb;
@@ -256,7 +256,7 @@
     <span class="brand-badge">AI</span>
     <div>
       <div>AI SMART TEST-Nhựt</div>
-      <div style="font-size:0.73rem;font-weight:500;color:var(--text-muted)">Toán 7 – Kết nối tri thức • HK1 (2026–2027)</div>
+      <div style="font-size:0.73rem;font-weight:500;color:var(--text-muted)">Hệ thống kiểm tra và ôn tập trực tuyến</div>
     </div>
   </div>
   <div class="header-actions no-print">
@@ -270,14 +270,14 @@
   <!-- 1. START SCREEN -->
   <section id="viewStart">
     <div class="hero">
-      <div style="font-size:0.85rem;font-weight:600;opacity:0.9;margin-bottom:4px">TRƯỜNG THCS .......................... • TỔ KHOA HỌC TỰ NHIÊN</div>
-      <h1>ĐỀ KIỂM TRA CUỐI HỌC KÌ I – TOÁN 7</h1>
-      <p>Bộ sách <strong>Kết nối tri thức với cuộc sống</strong> • Năm học 2026 – 2027 • Tích hợp đầy đủ <strong>4 Mã đề (101, 102, 103, 104)</strong> đã khôi phục công thức và vẽ lại sơ đồ/biểu đồ SVG sắc nét chạy ngoại tuyến.</p>
+      <div style="font-size:0.85rem;font-weight:600;opacity:0.9;margin-bottom:4px">TRƯỜNG THCS TRI THỨC • BẢN THỬ NGHIỆM</div>
+      <h1>ĐỀ KIỂM TRA</h1>
+      <p>Chọn môn học, khối lớp và mã đề phù hợp. Hệ thống chỉ mở bài thi khi đã có ngân hàng đề tương ứng được giáo viên đưa lên.</p>
     </div>
 
     <div class="card">
       <div class="meta-grid">
-        <div class="meta-item"><div class="label">Môn học / Khối</div><div class="val">Toán – Lớp 7</div></div>
+        <div class="meta-item"><div class="label">Môn học / Khối</div><div class="val" id="metaSubjectGrade">Toán – Lớp 7</div></div>
         <div class="meta-item"><div class="label">Thời gian làm bài</div><div class="val" id="metaTime">90 phút</div></div>
         <div class="meta-item"><div class="label">Cấu trúc đề</div><div class="val">22 câu/bài (30 ý)</div></div>
         <div class="meta-item"><div class="label">Tổng điểm</div><div class="val">10,0 điểm</div></div>
@@ -301,6 +301,18 @@
           <input id="inClass" type="text" placeholder="Ví dụ: 7A1">
         </div>
         <div class="field">
+          <label for="inSubject">Môn học *</label>
+          <select id="inSubject">
+            <option value="Toán" selected>Toán</option><option>Ngữ văn</option><option>Tiếng Anh</option>
+            <option>Khoa học tự nhiên</option><option>Lịch sử và Địa lý</option><option>Giáo dục công dân</option>
+            <option>Công nghệ</option><option>Tin học</option><option>Giáo dục thể chất</option><option>Nghệ thuật</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inGrade">Khối lớp *</label>
+          <select id="inGrade"><option value="6">Lớp 6</option><option value="7" selected>Lớp 7</option><option value="8">Lớp 8</option><option value="9">Lớp 9</option></select>
+        </div>
+        <div class="field">
           <label for="inCode">Chọn Mã đề</label>
           <select id="inCode">
             <option value="101">Mã đề 101 (Đề gốc chuẩn)</option>
@@ -318,6 +330,7 @@
         </div>
       </div>
 
+      <div id="examAvailabilityNote" class="feedback-box feedback-info" style="margin-top:12px;">Ngân hàng đề hiện có: Toán lớp 7. Các môn và khối khác sẽ xuất hiện khi giáo viên tải bộ đề tương ứng lên hệ thống.</div>
       <div style="margin-top:16px;padding:14px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:0.92rem;">
         <strong>Hướng dẫn làm bài & Quy tắc chấm điểm (theo đề gốc):</strong>
         <ul style="margin:6px 0 0 18px;display:grid;gap:4px;">
@@ -425,6 +438,7 @@
         <button class="tab-btn" data-tab="tHistory">📋 Bài làm & Chấm tự luận</button>
         <button class="tab-btn" data-tab="tStats">📊 Thống kê</button>
         <button class="tab-btn" data-tab="tMatrix">📑 Ma trận & Đối chiếu</button>
+        <button class="tab-btn" data-tab="tSources">🗂 Kho nguồn đề</button>
       </div>
 
       <div id="tConfig" class="t-panel">
@@ -477,6 +491,40 @@
 
       <div id="tStats" class="t-panel hidden">
         <div id="teacherStatsWrap"></div>
+      </div>
+
+      <div id="tSources" class="t-panel hidden">
+        <div class="feedback-box feedback-info" style="margin-bottom:14px;">
+          <strong>Kho nguồn đề dùng cho nhiều đợt và nhiều năm học.</strong><br>
+          Thêm từng tệp hoặc chọn nhiều tệp cùng lúc. Mỗi tệp được gắn với năm học, học kỳ, khối, môn và đợt kiểm tra để dễ tìm lại. Ma trận, bản đặc tả, đề, đáp án và hướng dẫn chấm được lưu thành các nguồn riêng.
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="srcYear">Năm học *</label><input id="srcYear" placeholder="Ví dụ: 2026-2027" value="2026-2027"></div>
+          <div class="field"><label for="srcTerm">Học kỳ / đợt *</label><select id="srcTerm"><option>Học kỳ I</option><option selected>Học kỳ II</option><option>Giữa học kỳ I</option><option>Giữa học kỳ II</option><option>Kiểm tra thường xuyên</option><option>Ôn tập</option><option>Khác</option></select></div>
+          <div class="field"><label for="srcGrade">Khối lớp *</label><select id="srcGrade"><option value="6">Khối 6</option><option value="7">Khối 7</option><option value="8">Khối 8</option><option value="9">Khối 9</option></select></div>
+          <div class="field"><label for="srcSubject">Môn học *</label><input id="srcSubject" placeholder="Ví dụ: Toán"></div>
+          <div class="field"><label for="srcAssessment">Tên đợt kiểm tra *</label><input id="srcAssessment" placeholder="Ví dụ: Cuối học kỳ II"></div>
+          <div class="field"><label for="srcType">Loại tài liệu *</label><select id="srcType"><option value="matrix">Ma trận</option><option value="spec">Bản đặc tả</option><option value="exam">Đề kiểm tra (có thể nhiều mã đề)</option><option value="answer">Đáp án</option><option value="rubric">Hướng dẫn chấm / biểu điểm</option><option value="reference">Tài liệu nguồn / khác</option></select></div>
+        </div>
+        <div class="field" style="margin-top:12px;"><label for="srcFiles">Chọn tệp (Word, Excel, PDF, ảnh; có thể chọn nhiều tệp)</label><input id="srcFiles" type="file" multiple accept=".doc,.docx,.xls,.xlsx,.pdf,.png,.jpg,.jpeg,.webp,.ppt,.pptx,.txt"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;">
+          <button class="btn btn-primary" id="btnAddSources">➕ Thêm vào kho nguồn đề</button>
+          <button class="btn" id="btnExportSources">💾 Sao lưu danh mục nguồn</button>
+          <label class="btn" style="cursor:pointer;">📤 Khôi phục danh mục <input id="srcImport" type="file" accept=".json" style="display:none"></label>
+          <span id="srcMsg" style="color:var(--success);font-weight:600;"></span>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0;">
+        <div class="form-grid">
+          <div class="field"><label for="srcSearch">Tìm theo tên tệp, môn, đợt kiểm tra</label><input id="srcSearch" placeholder="Nhập từ khóa..."></div>
+          <div class="field"><label for="srcFilterYear">Lọc năm học</label><select id="srcFilterYear"><option value="">Tất cả năm học</option></select></div>
+          <div class="field"><label for="srcFilterGrade">Lọc khối</label><select id="srcFilterGrade"><option value="">Tất cả khối</option><option value="6">Khối 6</option><option value="7">Khối 7</option><option value="8">Khối 8</option><option value="9">Khối 9</option></select></div>
+          <div class="field"><label for="srcFilterType">Lọc loại tài liệu</label><select id="srcFilterType"><option value="">Tất cả tài liệu</option><option value="matrix">Ma trận</option><option value="spec">Bản đặc tả</option><option value="exam">Đề kiểm tra</option><option value="answer">Đáp án</option><option value="rubric">Hướng dẫn chấm</option><option value="reference">Tài liệu nguồn / khác</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px;">
+          <strong>Danh sách nguồn tài liệu đã lưu</strong><span id="srcCount" class="badge badge-primary">0 tài liệu</span>
+        </div>
+        <div class="table-scroll" id="sourceTableWrap"></div>
+        <p style="font-size:.83rem;color:var(--text-muted);margin-top:12px;">Lưu ý: bản thử nghiệm này lưu tệp trong bộ nhớ trình duyệt của thiết bị (IndexedDB), không tự đồng bộ sang máy khác. Không xóa dữ liệu trình duyệt nếu chưa tải tệp gốc hoặc xuất bản sao lưu đầy đủ. Khi triển khai toàn trường, kho này sẽ được chuyển sang cơ sở dữ liệu và lưu trữ tập trung có phân quyền.</p>
       </div>
 
       <div id="tMatrix" class="t-panel hidden">
@@ -819,6 +867,22 @@ function refreshStartMeta() {
 }
 refreshStartMeta();
 
+function updateSelectedExamMeta() {
+  const subject = $("inSubject").value;
+  const grade = $("inGrade").value;
+  $("metaSubjectGrade").textContent = `${subject} – Lớp ${grade}`;
+  const available = subject === "Toán" && grade === "7";
+  $("examAvailabilityNote").textContent = available
+    ? "Đã có ngân hàng đề Toán lớp 7 (các mã đề 101–104). Bạn có thể bắt đầu làm bài."
+    : `Chưa có bộ đề ${subject} lớp ${grade}. Giáo viên cần tải đề và đáp án của môn/khối này lên kho nguồn đề trước khi học sinh làm bài. Hệ thống không dùng nhầm câu hỏi Toán 7 cho môn hoặc khối khác.`;
+  $("inCode").disabled = !available;
+  $("btnStart").disabled = !available;
+  $("btnStart").style.opacity = available ? "1" : ".55";
+}
+$("inSubject").addEventListener("change", updateSelectedExamMeta);
+$("inGrade").addEventListener("change", updateSelectedExamMeta);
+updateSelectedExamMeta();
+
 $("btnDiscardSave").onclick = () => { localStorage.removeItem(K_SAVE); refreshStartMeta(); };
 $("btnResume").onclick = () => {
   const saved = JSON.parse(localStorage.getItem(K_SAVE) || "null");
@@ -832,6 +896,12 @@ $("btnStart").onclick = () => {
   const cls = $("inClass").value.trim();
   if (!name || !cls) {
     alert("Vui lòng nhập đầy đủ Họ tên và Lớp của học sinh!");
+    return;
+  }
+  const subject = $("inSubject").value;
+  const grade = $("inGrade").value;
+  if (!(subject === "Toán" && grade === "7")) {
+    alert(`Hiện chưa có ngân hàng đề ${subject} lớp ${grade}. Vui lòng chọn môn/khối đã có đề hoặc chờ giáo viên tải bộ đề tương ứng.`);
     return;
   }
   const code = $("inCode").value;
@@ -863,7 +933,7 @@ $("btnStart").onclick = () => {
   }
 
   state = {
-    name, cls, code, mode,
+    name, cls, code, mode, subject, grade,
     questions: qs,
     answers: {},
     flagged: {},
@@ -1308,6 +1378,51 @@ $("btnClearHistory").onclick = () => {
     renderHistory(); renderTeacherStats();
   }
 };
+
+
+// ========== KHO NGUỒN ĐỀ: LƯU TỆP RIÊNG CHO NHIỀU NĂM / ĐỢT ==========
+const SOURCE_DB = "aist_smart_test_sources_v1";
+const SOURCE_STORE = "documents";
+let sourceDb = null;
+const sourceTypeNames = {matrix:"Ma trận",spec:"Bản đặc tả",exam:"Đề kiểm tra",answer:"Đáp án",rubric:"Hướng dẫn chấm / biểu điểm",reference:"Tài liệu nguồn / khác"};
+function openSourceDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(SOURCE_DB,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(SOURCE_STORE)){const st=db.createObjectStore(SOURCE_STORE,{keyPath:"id"});st.createIndex("year","year");st.createIndex("grade","grade");st.createIndex("type","type");}};
+    req.onsuccess=()=>{sourceDb=req.result;resolve(sourceDb)};req.onerror=()=>reject(req.error);
+  });
+}
+function sourceTx(mode="readonly"){return sourceDb.transaction(SOURCE_STORE,mode).objectStore(SOURCE_STORE)}
+function getAllSources(){return new Promise((resolve,reject)=>{const q=sourceTx().getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)})}
+function putSource(item){return new Promise((resolve,reject)=>{const q=sourceTx("readwrite").put(item);q.onsuccess=()=>resolve();q.onerror=()=>reject(q.error)})}
+function deleteSource(id){return new Promise((resolve,reject)=>{const q=sourceTx("readwrite").delete(id);q.onsuccess=()=>resolve();q.onerror=()=>reject(q.error)})}
+function fmtBytes(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB"}
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function renderSources(){
+  if(!sourceDb)return;
+  const all=await getAllSources();
+  const years=[...new Set(all.map(x=>x.year).filter(Boolean))].sort().reverse();
+  const yf=$("srcFilterYear"),old=yf.value; yf.innerHTML='<option value="">Tất cả năm học</option>'+years.map(y=>`<option value="${safeText(y)}">${safeText(y)}</option>`).join(""); if(years.includes(old))yf.value=old;
+  const term=$("srcSearch").value.trim().toLocaleLowerCase("vi"), fy=yf.value, fg=$("srcFilterGrade").value, ft=$("srcFilterType").value;
+  const rows=all.filter(x=>(!fy||x.year===fy)&&(!fg||String(x.grade)===fg)&&(!ft||x.type===ft)&&(!term||[x.name,x.subject,x.assessment,x.term,x.year].join(" ").toLocaleLowerCase("vi").includes(term))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  $("srcCount").textContent=`${rows.length} / ${all.length} tài liệu`;
+  if(!rows.length){$("sourceTableWrap").innerHTML='<p style="padding:14px;color:var(--text-muted)">Chưa có tài liệu phù hợp. Hãy thêm tài liệu ở biểu mẫu phía trên.</p>';return;}
+  $("sourceTableWrap").innerHTML=`<table class="data-table"><thead><tr><th>Tài liệu</th><th>Năm học / Đợt</th><th>Khối / Môn</th><th>Loại</th><th>Dung lượng</th><th>Thao tác</th></tr></thead><tbody>${rows.map(x=>`<tr><td><strong>${safeText(x.name)}</strong></td><td>${safeText(x.year)}<br>${safeText(x.term)}<br><small>${safeText(x.assessment)}</small></td><td>Khối ${safeText(x.grade)}<br>${safeText(x.subject)}</td><td>${sourceTypeNames[x.type]||x.type}</td><td>${fmtBytes(x.size)}</td><td><button class="btn btn-sm btn-primary" onclick="downloadSource('${x.id}')">⬇ Tải</button> <button class="btn btn-sm btn-danger" onclick="removeSource('${x.id}')">Xóa</button></td></tr>`).join("")}</tbody></table>`;
+}
+window.downloadSource=async id=>{const x=(await getAllSources()).find(v=>v.id===id);if(!x)return;const url=URL.createObjectURL(x.blob);const a=document.createElement("a");a.href=url;a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+window.removeSource=async id=>{const x=(await getAllSources()).find(v=>v.id===id);if(!x)return;if(!confirm(`Bạn có chắc muốn xóa tài liệu “${x.name}” khỏi kho trên thiết bị này?`))return;await deleteSource(id);await renderSources()};
+$("btnAddSources").onclick=async()=>{
+  const year=$("srcYear").value.trim(),subject=$("srcSubject").value.trim(),assessment=$("srcAssessment").value.trim(),files=[...$("srcFiles").files];
+  if(!year||!subject||!assessment||!files.length){alert("Vui lòng nhập Năm học, Môn học, Đợt kiểm tra và chọn ít nhất một tệp.");return;}
+  const meta={year,term:$("srcTerm").value,grade:$("srcGrade").value,subject,assessment,type:$("srcType").value};
+  try{for(const f of files){await putSource({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),...meta,name:f.name,size:f.size,mime:f.type,blob:f,createdAt:Date.now()})}$("srcFiles").value="";$("srcMsg").textContent=`✓ Đã lưu ${files.length} tài liệu.`;setTimeout(()=>$("srcMsg").textContent="",3000);await renderSources();}
+  catch(e){alert("Không lưu được tệp. Có thể bộ nhớ trình duyệt đã đầy. Hãy thử tệp nhỏ hơn hoặc tải xuống sao lưu.");}
+};
+["srcSearch","srcFilterYear","srcFilterGrade","srcFilterType"].forEach(id=>$(id).addEventListener(id==="srcSearch"?"input":"change",renderSources));
+$("btnExportSources").onclick=async()=>{const all=await getAllSources();const docs=[];for(const x of all){const bytes=new Uint8Array(await x.blob.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const {blob,...meta}=x;docs.push({...meta,dataBase64:btoa(binary)});}const backup={app:"AI SMART TEST-Nhựt",version:1,exportedAt:new Date().toISOString(),documents:docs};const out=new Blob([JSON.stringify(backup)],{type:"application/json"});const url=URL.createObjectURL(out);const a=document.createElement("a");a.href=url;a.download="sao_luu_day_du_kho_nguon_de.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$("srcImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=="AI SMART TEST-Nhựt"||!Array.isArray(data.documents))throw Error("Sai định dạng");if(!confirm(`Khôi phục ${data.documents.length} tài liệu vào kho trên thiết bị này? Tài liệu trùng ID sẽ được cập nhật.`))return;for(const x of data.documents){const raw=atob(x.dataBase64||"");const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const {dataBase64,...meta}=x;await putSource({...meta,blob:new Blob([bytes],{type:x.mime||"application/octet-stream"})});}await renderSources();alert(`Đã khôi phục ${data.documents.length} tài liệu.`)}catch(err){alert("Không thể khôi phục: tệp sao lưu không hợp lệ hoặc bị lỗi.")}finally{e.target.value=""}};
+openSourceDB().then(renderSources).catch(()=>{const el=$("sourceTableWrap");if(el)el.innerHTML='<p class="feedback-box feedback-err">Trình duyệt không hỗ trợ IndexedDB hoặc không cho phép lưu trữ tại chế độ hiện tại.</p>'});
+
 </script>
 </body>
 </html>
