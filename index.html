@@ -330,7 +330,7 @@
         </div>
       </div>
 
-      <div id="examAvailabilityNote" class="feedback-box feedback-info" style="margin-top:12px;">Ngân hàng đề hiện có: Toán lớp 7. Các môn và khối khác sẽ xuất hiện khi giáo viên tải bộ đề tương ứng lên hệ thống.</div>
+      <div id="examAvailabilityNote" class="feedback-box feedback-info" style="margin-top:12px;">Ngân hàng đề hiện có: Toán lớp 6 (601–606), Toán lớp 7 (101–104), Toán lớp 8 (801).</div>
       <div style="margin-top:16px;padding:14px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:0.92rem;">
         <strong>Hướng dẫn làm bài & Quy tắc chấm điểm (theo đề gốc):</strong>
         <ul style="margin:6px 0 0 18px;display:grid;gap:4px;">
@@ -655,8 +655,252 @@ function svgIsoTri() {
 }
 
 // ========== EXAM DATA (ALL 4 CODES VERIFIED WITH WORD DOCS) ==========
-const EXAMS = {
-  "101": {
+const EXAM_BANK = {
+  "Toán": {
+    "6": {
+      "601": {
+        code: "601", title: "Mã đề 601 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Phân số nào sau đây bằng với phân số -1/2?", opts:[frac("-2","4"),frac("2","4"),frac("-1","4"),frac("1","2")], ans:0, exp:"-1/2 = (-2)/4." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Số đối của phân số -3/5 là:", opts:[frac("-3","5"),frac("5","3"),frac("3","5"),frac("-5","3")], ans:2, exp:"Số đối của -3/5 là 3/5." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"Số đối của số thập phân -4,5 là:", opts:["4,5","-4,5","0,45","5,4"], ans:0, exp:"Số đối của -4,5 là 4,5." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"So sánh hai số thập phân -2,35 và -2,53. Khẳng định nào sau đây là đúng?", opts:["-2,35 < -2,53","-2,35 > -2,53","-2,35 = -2,53","Không thể so sánh được."], ans:1, exp:"-2,35 > -2,53." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Có bao nhiêu đường thẳng đi qua hai điểm phân biệt A và B?", opts:["0","1","2","Vô số"], ans:1, exp:"Qua hai điểm phân biệt có duy nhất 1 đường thẳng." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Đoạn thẳng AB là hình gồm:", opts:["Hai điểm A và B.","Điểm A, điểm B và một điểm nằm giữa A và B.","Tất cả các điểm nằm giữa A và B.","Điểm A, điểm B và tất cả các điểm nằm giữa A và B."], ans:3, exp:"Định nghĩa đoạn thẳng AB." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Góc bẹt là góc có số đo bằng:", opts:["90°","180°","60°","120°"], ans:1, exp:"Góc bẹt có số đo 180°." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Góc có số đo 45° được gọi là góc gì?", opts:["Góc nhọn","Góc vuông","Góc tù","Góc bẹt"], ans:0, exp:"0° < 45° < 90° nên là góc nhọn." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Biểu đồ tranh biểu diễn số sách bán được trong 4 tuần (mỗi biểu tượng = 15 quyển). Tuần 2 có 3 biểu tượng. Tuần nào bán được 45 quyển sách?", opts:["Tuần 1","Tuần 2","Tuần 3","Tuần 4"], ans:1, exp:"3 × 15 = 45 quyển (Tuần 2)." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Dữ liệu nào sau đây không hợp lí khi điều tra về cân nặng (kg) của học sinh tổ 1?", opts:["35","42","150","40"], ans:2, exp:"150 kg không hợp lí với học sinh THCS." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Tung đồng xu 1 lần, có bao nhiêu kết quả có thể xảy ra?", opts:["1","2","3","4"], ans:1, exp:"2 kết quả: Sấp (S) hoặc Ngửa (N)." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Tung đồng xu 20 lần, có 12 lần mặt sấp (S). Xác suất thực nghiệm xuất hiện mặt ngửa (N) là:", opts:["12/20","8/20","1/2","20/8"], ans:1, exp:"Số lần ngửa = 20 − 12 = 8 ⇒ 8/20." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VII. Số thập phân",
+            text:"Cho các phát biểu sau về số thập phân:",
+            items:[
+              { key:"a", text:"Số đối của số thập phân 1,2 là -1,2.", ans:true },
+              { key:"b", text:"Số thập phân âm luôn lớn hơn số nguyên âm.", ans:false },
+              { key:"c", text:"Số thập phân 3,05 có giá trị bằng với số thập phân 3,5.", ans:false },
+              { key:"d", text:"Làm tròn số thập phân 15,346 đến hàng phần mười ta được 15,3.", ans:true }
+            ], exp:"Đáp án chuẩn theo 04_DAP_AN_L6.docx: a-Đ, b-S, c-S, d-Đ." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII. Hình học cơ bản",
+            text:"Trên tia Ox, lấy hai điểm A và B sao cho OA = 3 cm, OB = 6 cm.",
+            items:[
+              { key:"a", text:"Tia Ox và tia OA là hai tia trùng nhau.", ans:true },
+              { key:"b", text:"Điểm A không nằm giữa hai điểm O và B.", ans:false },
+              { key:"c", text:"Đoạn thẳng OA có độ dài là 3 cm.", ans:true },
+              { key:"d", text:"Điểm A là trung điểm của đoạn thẳng OB.", ans:true }
+            ], exp:"Đáp án chuẩn theo 04_DAP_AN_L6.docx: a-Đ, b-S, c-Đ, d-Đ." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI. Phân số", text:"Tính giá trị biểu thức: 1/4 + 3/4 (ghi kết quả).", ans:["1"], exp:"1/4 + 3/4 = 1." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VIII. Hình học cơ bản", text:"So sánh góc 40° và góc 70° (dùng dấu <, >, =).", ans:["<"], exp:"40° < 70°." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Thống kê và xác suất", text:"Cho dãy số liệu HS giỏi 4 lớp: 12; 15; -3; 18. Dữ liệu không hợp lí là:", ans:["-3"], exp:"Số lượng học sinh không thể âm." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Thống kê và xác suất", text:"Hộp có 1 bóng xanh, 1 bóng đỏ. Lấy 10 lần có 4 lần bóng xanh. Xác suất thực nghiệm lấy bóng đỏ là:", ans:["0,6","0.6","6/10","3/5","60%"], exp:"6/10 = 0,6 = 60%." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Chương VI & VII", text:"a) Sách Toán 6 giá 120 nghìn đồng, giảm 15%. Tính giá bán sau giảm. b) Tính nhanh tổng dãy số theo đề gốc.", guide:"a) Giảm 18 nghìn ⇒ 102 nghìn đồng (0,5đ); b) Áp dụng tính chất dãy số (0,5đ)." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Chương VIII. Hình học cơ bản", text:"Trên tia Ox lấy M, N sao cho OM = 4 cm, ON = 8 cm. a) Tính MN. b) M có là trung điểm ON không? Vì sao?", guide:"a) MN = 8 − 4 = 4 cm (0,5đ); b) M nằm giữa O, N và OM = MN = 4 cm ⇒ trung điểm (0,5đ)." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Thống kê", text:"Lớp 6A có 40 HS: Tốt chiếm 1/4, Khá bằng 2/3 số còn lại, còn lại Đạt. a) Lập bảng thống kê. b) Vẽ biểu đồ cột.", guide:"Tốt: 10; Khá: 20; Đạt: 10. Vẽ đúng trục, ghi chú, độ cao cột." }
+        ]
+      },
+      "602": {
+        code: "602", title: "Mã đề 602 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Phân số nào sau đây tối giản?", opts:[frac("2","4"),frac("3","5"),frac("6","9"),frac("4","8")], ans:1, exp:"3/5 tối giản." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Hỗn số 1 2/3 viết dưới dạng phân số là:", opts:[frac("4","3"),frac("5","3"),frac("2","3"),frac("7","3")], ans:1, exp:"1 + 2/3 = 5/3." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"Chữ số hàng phần trăm của -12,345 là:", opts:["1","3","4","5"], ans:2, exp:"Chữ số hàng phần trăm là 4." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"Kết quả của phép tính 0,1 × 100 là:", opts:["1","10","100","0,1"], ans:1, exp:"0,1 × 100 = 10." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Có bao nhiêu tia gốc O trên đường thẳng xy đi qua O?", opts:["1 tia","2 tia","3 tia","4 tia"], ans:1, exp:"2 tia đối nhau Ox và Oy." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Điểm M là trung điểm của đoạn thẳng AB nếu:", opts:["M nằm giữa A và B.","MA = MB.","M nằm giữa A, B và MA = MB.","MA + MB = AB."], ans:2, exp:"Định nghĩa trung điểm." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Góc vuông có số đo bằng:", opts:["45°","60°","180°","90°"], ans:3, exp:"Góc vuông = 90°." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Nếu K nằm trong góc xOy thì:", opts:["Tia OK nằm giữa Ox và Oy.","Tia Ox nằm giữa OK và Oy.","Tia Oy nằm giữa Ox và OK.","Không có tia nào nằm giữa."], ans:0, exp:"Tia OK nằm giữa Ox và Oy." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Phương pháp thu thập dữ liệu phù hợp nhất về sở thích học Toán của HS lớp 6 là:", opts:["Quan sát.","Làm thí nghiệm.","Lập phiếu hỏi (phỏng vấn).","Thu thập từ internet."], ans:2, exp:"Lập phiếu hỏi / phỏng vấn." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Trong biểu đồ cột kép, các cột thường được phân biệt bằng:", opts:["Chiều cao khác nhau.","Màu sắc hoặc kí hiệu khác nhau.","Chiều rộng khác nhau.","Vị trí đặt khác nhau."], ans:1, exp:"Màu sắc hoặc kí hiệu khác nhau." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Gieo xúc xắc 6 mặt 1 lần có bao nhiêu kết quả có thể xảy ra?", opts:["1","2","6","12"], ans:2, exp:"6 mặt: 1, 2, 3, 4, 5, 6." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Thống kê và xác suất", text:"Xác suất thực nghiệm của một sự kiện là:", opts:["Số lần xảy ra.","Tổng số lần thử.","Tỉ số giữa số lần xảy ra và tổng số lần thử.","Nghịch đảo tỉ số đó."], ans:2, exp:"Định nghĩa xác suất thực nghiệm." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VII. Số thập phân",
+            text:"Xét các phát biểu về số thập phân và phân số:",
+            items:[
+              { key:"a", text:"0,8 lớn hơn 0,7.", ans:true },
+              { key:"b", text:"-2,5 là số đối của 2,5.", ans:true },
+              { key:"c", text:"Chia một số cho 0,2 bằng nhân số đó với 5.", ans:true },
+              { key:"d", text:"Tổng của 0,5 và 0,5 là một số nguyên.", ans:true }
+            ], exp:"Đáp án chuẩn 602: a-Đ, b-Đ, c-Đ, d-Đ." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII. Hình học cơ bản",
+            text:"AB = 10 cm, C thuộc AB sao cho AC = 4 cm. M là trung điểm AC, N là trung điểm CB.",
+            items:[
+              { key:"a", text:"Độ dài đoạn thẳng CB là 6 cm.", ans:true },
+              { key:"b", text:"Điểm C nằm giữa hai điểm M và N.", ans:true },
+              { key:"c", text:"Độ dài đoạn thẳng MN bằng một nửa AB (5 cm).", ans:true },
+              { key:"d", text:"Lấy P sao cho CP = 1 cm thì P chắc chắn là trung điểm MN.", ans:false }
+            ], exp:"Đáp án chuẩn 602: a-Đ, b-Đ, c-Đ, d-S." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI. Phân số", text:"Tính 1/2 + 1/3 (viết dạng phân số a/b hoặc số thập phân).", ans:["5/6"], exp:"1/2 + 1/3 = 5/6." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VIII. Hình học cơ bản", text:"Góc 120° là góc gì? (nhọn/vuông/tù/bẹt)", ans:["góc tù","tù"], exp:"Góc tù." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Thống kê", text:"Bán 200 kg gạo trong 4 ngày. Trung bình mỗi ngày bán bao nhiêu kg?", ans:["50","50 kg","50kg"], exp:"50 kg." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Xác suất", text:"100 lần thử có 32 lần bi xanh. Xác suất thực nghiệm bi xanh là:", ans:["0,32","0.32","32%","32/100"], exp:"0,32 (32%)." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Chương VI & VII", text:"a) Đồ chơi 250.000đ giảm 20%, tính giá mới. b) Tìm số nguyên n để 5/(n−2) là số nguyên.", guide:"a) 200.000đ (0,5đ); b) n ∈ {-3; 1; 3; 7} (0,5đ)." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Chương VIII", text:"Trên tia Ox lấy A, B với OA = 3 cm, OB = 7 cm, M là trung điểm AB. a) Tính AB. b) Tính OM.", guide:"a) AB = 4 cm (0,5đ); b) OM = 5 cm (0,5đ)." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Thống kê", text:"CLB lớp 6B: Bóng đá 15, Âm nhạc 10, Mỹ thuật 5, Cờ vua 10. a) Tổng HS. b) Vẽ biểu đồ cột. c) % Bóng đá.", guide:"Tổng 40 HS; Bóng đá chiếm 37,5%." }
+        ]
+      },
+      "603": {
+        code: "603", title: "Mã đề 603 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Phân số nào lớn hơn 0?", opts:[frac("-1","2"),frac("-3","4"),frac("-5","6"),frac("2","5")], ans:3, exp:"2/5 > 0." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI. Phân số", text:"Kết quả của 1/5 + 2/5 là:", opts:[frac("3","5"),frac("3","10"),frac("2","25"),frac("1","5")], ans:0, exp:"3/5." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"Viết 0,125 dưới dạng phân số tối giản:", opts:[frac("1","4"),frac("1","8"),frac("1","5"),frac("1","2")], ans:1, exp:"0,125 = 1/8." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VII. Số thập phân", text:"Làm tròn 127,456 đến hàng đơn vị:", opts:["127,4","127","127,5","128"], ans:1, exp:"127." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"A, B, C thẳng hàng, AC + CB = AB thì:", opts:["A nằm giữa B, C.","B nằm giữa A, C.","C nằm giữa A, B.","C là trung điểm AB."], ans:2, exp:"C nằm giữa A và B." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Góc 110° là:", opts:["Góc nhọn","Góc vuông","Góc tù","Góc bẹt"], ans:2, exp:"Góc tù." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Kim giờ và kim phút tạo góc bẹt vào lúc:", opts:["3 giờ","6 giờ","9 giờ","12 giờ"], ans:1, exp:"6 giờ." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Chương VIII. Hình học cơ bản", text:"Ot là phân giác ∠xOy, ∠xOt = 35° thì ∠xOy bằng:", opts:["35°","70°","17,5°","145°"], ans:1, exp:"70°." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"Nhận định đúng về biểu đồ cột kép là:", opts:["Chỉ 1 tập dữ liệu.","Biểu diễn và so sánh 2 tập dữ liệu cùng đối tượng.","Cột luôn cùng màu.","Chiều rộng tùy ý."], ans:1, exp:"So sánh 2 tập dữ liệu." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"Chiều cao (cm) là loại dữ liệu gì?", opts:["Không là số.","Dữ liệu là số (số liệu).","Hình ảnh.","Âm thanh."], ans:1, exp:"Dữ liệu số." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"Người đi bộ lên mặt trăng trong 1 ngày là sự kiện:", opts:["Chắc chắn","Không thể","Có thể","Rất có thể"], ans:1, exp:"Không thể." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"Tung 50 lần có 27 lần ngửa. Xác suất thực nghiệm mặt sấp là:", opts:["27/50","23/50","50/23","23"], ans:1, exp:"23/50." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VI & VII",
+            text:"Xét các phát biểu về biểu thức phân số M:",
+            items:[
+              { key:"a", text:"Mẫu số chung nhỏ nhất là 12.", ans:false },
+              { key:"b", text:"Giá trị của M là một số nguyên.", ans:true },
+              { key:"c", text:"Số đối của M là -1.", ans:true },
+              { key:"d", text:"M luôn bằng 0.", ans:false }
+            ], exp:"Đáp án chuẩn 603: a-S, b-Đ, c-Đ, d-S." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII",
+            text:"Trên đường thẳng a lấy 4 điểm phân biệt A, B, C, D.",
+            items:[
+              { key:"a", text:"Có tất cả 6 đoạn thẳng được tạo thành.", ans:true },
+              { key:"b", text:"Nếu B nằm giữa A và C thì AB + BC = AC.", ans:true },
+              { key:"c", text:"Trong 3 điểm bất kì luôn có 1 điểm nằm giữa hai điểm còn lại.", ans:true },
+              { key:"d", text:"Số tia gốc là 1 trong 4 điểm trên đường thẳng là 8 tia.", ans:true }
+            ], exp:"Đáp án chuẩn 603: a-Đ, b-Đ, c-Đ, d-Đ." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI", text:"Tìm x biết x + 1/2 = 1.", ans:["1/2","0,5","0.5"], exp:"x = 1/2." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VIII", text:"5 tia chung gốc tạo thành bao nhiêu góc?", ans:["10","10 góc"], exp:"5×4/2 = 10 góc." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Thống kê", text:"24 nam, 16 nữ. Tỉ số % nữ so với lớp là:", ans:["40%","40"], exp:"16/40 = 40%." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Nâng cao", text:"So sánh S với 1 (ghi S < 1, S > 1 hoặc S = 1).", ans:["s < 1","< 1"], exp:"S < 1." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Tính toán", text:"a) Tính giá trị biểu thức. b) Tìm số trang quyển sách (còn lại 36 trang).", guide:"a) 34 (0,5đ); b) 90 trang (0,5đ)." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Hình học", text:"AB = 6 cm, C trên AB với AC = 2 cm. a) Tính CB. b) D đối xứng C qua A, A có là trung điểm DC không?", guide:"a) CB = 4 cm; b) Có, vì AD = AC = 2 cm." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Nâng cao", text:"Chứng tỏ (2n+1)/(n+1) tối giản với mọi n ∈ ℕ.", guide:"ƯCLN(2n+1, n+1) = 1." }
+        ]
+      },
+      "604": {
+        code: "604", title: "Mã đề 604 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Rút gọn 6/18 về phân số tối giản:", opts:[frac("1","2"),frac("1","3"),frac("2","3"),frac("3","9")], ans:1, exp:"1/3." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Nghịch đảo của -3/4 là:", opts:[frac("3","4"),frac("-3","4"),frac("4","-3"),frac("-4","3")], ans:3, exp:"-4/3." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"Làm tròn 14,567 đến hàng phần mười:", opts:["14,5","14,6","14,57","15,0"], ans:1, exp:"14,6." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"Tỉ số phần trăm của 15 và 40 là:", opts:["37,5%","3,75%","15%","40%"], ans:0, exp:"37,5%." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"I là trung điểm MN khi:", opts:["IM = IN.","I nằm giữa M, N.","I nằm giữa M, N và IM = IN.","IM + IN = MN."], ans:2, exp:"Định nghĩa trung điểm." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"Khẳng định nào sau đây sai?", opts:["Góc bẹt = 180°.","Góc nhọn < góc vuông.","90° < góc tù < 180°.","Hai tia chung gốc luôn tạo góc bẹt."], ans:3, exp:"Hai tia đối nhau mới tạo góc bẹt." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"4 giờ đúng, kim giờ và kim phút tạo góc:", opts:["60°","90°","120°","150°"], ans:2, exp:"120°." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"So sánh số HS nam và nữ theo môn thể thao dùng:", opts:["Biểu đồ tranh.","Biểu đồ cột.","Biểu đồ cột kép.","Bảng dữ liệu."], ans:2, exp:"Biểu đồ cột kép." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"Dữ liệu định tính là:", opts:["Điểm Toán.","Chiều cao.","Xếp loại học lực.","Số HS đi xe đạp."], ans:2, exp:"Xếp loại học lực." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"Gieo xúc xắc được mặt > 6 là sự kiện:", opts:["Chắc chắn","Không thể xảy ra","Có thể xảy ra","Ngẫu nhiên"], ans:1, exp:"Không thể xảy ra." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"30 lần tung, 18 lần sấp. Xác suất thực nghiệm mặt ngửa là:", opts:["18/30","12/30","30/12","12"], ans:1, exp:"12/30." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Số nguyên x thỏa mãn -15 < x < -3 có bao nhiêu số?", opts:["11 số","10 số","12 số","9 số"], ans:0, exp:"(-4) − (-14) + 1 = 11 số." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VII",
+            text:"Đánh giá tính Đúng/Sai:",
+            items:[
+              { key:"a", text:"25% của 80 kg là 20 kg.", ans:true },
+              { key:"b", text:"-0,05 > -0,5.", ans:true },
+              { key:"c", text:"Lãi 0,5%/tháng của 10 triệu là 500.000đ.", ans:false },
+              { key:"d", text:"Có đúng 4 giá trị n nguyên dương thỏa mãn M.", ans:false }
+            ], exp:"Đáp án chuẩn 604: a-Đ, b-Đ, c-S, d-S." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII",
+            text:"Đường thẳng xy, O thuộc xy, A thuộc Ox, B thuộc Oy.",
+            items:[
+              { key:"a", text:"Ox và Oy là hai tia đối nhau.", ans:true },
+              { key:"b", text:"O nằm giữa A và B.", ans:true },
+              { key:"c", text:"OA = OB = 3 cm thì O là trung điểm AB.", ans:true },
+              { key:"d", text:"Vẽ thêm 8 tia chung gốc O ⇒ tổng 45 góc đỉnh O.", ans:true }
+            ], exp:"Đáp án chuẩn 604: a-Đ, b-Đ, c-Đ, d-Đ." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI", text:"Tính 3/4 + 1/4.", ans:["1"], exp:"1." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VIII", text:"2/3 góc bẹt bằng bao nhiêu độ?", ans:["120","120°"], exp:"120°." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Xác suất", text:"50 lần gieo, mặt 4 xuất hiện 12 lần. Xác suất thực nghiệm (%):", ans:["24%","24"], exp:"24%." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Nâng cao", text:"Tính tổng 1/2 + 1/4 + 1/8 + 1/16 (ghi dạng phân số).", ans:["15/16"], exp:"15/16." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Ứng dụng", text:"500 sách: Toán 30%, Văn = 4/5 Toán, còn lại Anh. Tính số lượng và % sách Anh.", guide:"Toán 150, Văn 120, Anh 230 (46%)." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Hình học", text:"OM = 4 cm, ON = 8 cm. a) Chứng tỏ M là trung điểm ON. b) I trung điểm OM, tính IN.", guide:"a) M trung điểm ON; b) IN = 6 cm." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Nâng cao", text:"Chứng minh bất đẳng thức/tổng theo đề gốc.", guide:"Trình bày chặt chẽ từng bước." }
+        ]
+      },
+      "605": {
+        code: "605", title: "Mã đề 605 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Phân số nào bằng 1/2?", opts:[frac("2","3"),frac("3","6"),frac("4","5"),frac("5","8")], ans:1, exp:"3/6 = 1/2." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Số đối của 2/7 là:", opts:[frac("-2","7"),frac("7","2"),frac("2","7"),frac("-7","2")], ans:0, exp:"-2/7." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"Số đối của -2,5 là:", opts:["-2,5","0,25","2,5","5,2"], ans:2, exp:"2,5." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"So sánh đúng là:", opts:["-3,15 > -3,1","0,5 < 0,15","-1,2 < -1,5","-0,7 < 0,2"], ans:3, exp:"-0,7 < 0,2." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"B nằm giữa A, C thì hai tia đối nhau là:", opts:["BA và BC","AB và AC","CA và CB","BA và AC"], ans:0, exp:"BA và BC." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"M trung điểm AB = 8 cm thì AM bằng:", opts:["8 cm","2 cm","4 cm","16 cm"], ans:2, exp:"4 cm." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"Góc 90° là:", opts:["Nhọn","Vuông","Tù","Bẹt"], ans:1, exp:"Vuông." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"M nằm trong góc xOy nếu OM nằm giữa:", opts:["Ox và Oy","Hai tia đối nhau","X và Y","Không có đáp án đúng"], ans:0, exp:"Ox và Oy." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"Dữ liệu số là:", opts:["Danh sách môn học.","Chiều cao (cm).","Tên trái cây.","Màu hoa."], ans:1, exp:"Chiều cao (cm)." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Thống kê", text:"3 biểu tượng (mỗi biểu tượng = 5 HS) là:", opts:["3 HS","5 HS","15 HS","8 HS"], ans:2, exp:"15 HS." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"Tập kết quả tung đồng xu là:", opts:["{Sấp}","{Ngửa}","{Sấp; Ngửa}","{1; 2}"], ans:2, exp:"{Sấp; Ngửa}." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"10 lần gieo, 3 lần mặt 6. Xác suất thực nghiệm mặt 6 là:", opts:[frac("3","10"),frac("7","10"),frac("10","3"),frac("3","6")], ans:0, exp:"3/10." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VII",
+            text:"Cho các số: 3,2; -1,5; 0,7; -3,2.",
+            items:[
+              { key:"a", text:"Số đối của 3,2 là -3,2.", ans:true },
+              { key:"b", text:"Số nhỏ nhất trong dãy là -1,5.", ans:false },
+              { key:"c", text:"Làm tròn 0,7 đến hàng đơn vị được 1.", ans:true },
+              { key:"d", text:"Tổng 3,2 + (-3,2) = 0.", ans:true }
+            ], exp:"a-Đ, b-S (-3,2), c-Đ, d-Đ." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII",
+            text:"M thuộc d, N không thuộc d.",
+            items:[
+              { key:"a", text:"Kí hiệu M ∈ d là đúng.", ans:true },
+              { key:"b", text:"Đường thẳng d đi qua M và N.", ans:false },
+              { key:"c", text:"Qua M, N chỉ có duy nhất 1 đường thẳng.", ans:true },
+              { key:"d", text:"P trên d, M nằm giữa P và N ⇒ P, M, N thẳng hàng.", ans:false }
+            ], exp:"a-Đ, b-S, c-Đ, d-S." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI", text:"Tính M = 1/4 + 1/2.", ans:["3/4","0,75","0.75"], exp:"3/4." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VIII", text:"Góc nào lớn hơn: góc nhọn hay góc tù?", ans:["góc tù","tù"], exp:"Góc tù." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Thống kê", text:"Bán 20 xe đạp, độ cao cột (1 đơn vị = 1 xe):", ans:["20"], exp:"20." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Xác suất", text:"20 lần gieo, 4 lần mặt 2. Xác suất mặt 2 không xuất hiện:", ans:["0,8","0.8","4/5","16/20"], exp:"16/20 = 0,8." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Tính toán", text:"a) Tính nhanh. b) Tìm x nguyên để phân số nguyên.", guide:"Trình bày đủ 2 ý (0,5đ/ý)." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Hình học", text:"OA = 3 cm, OB = 6 cm trên Ox. a) A có nằm giữa O, B? b) Tính AB, A có là trung điểm OB?", guide:"AB = 3 cm, A là trung điểm OB." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Thống kê", text:"Vẽ biểu đồ cột theo bảng xếp loại lớp 6A.", guide:"Đủ trục, số liệu, tên biểu đồ." }
+        ]
+      },
+      "606": {
+        code: "606", title: "Mã đề 606 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Phân số có mẫu nguyên âm là:", opts:["-3/11","31/-119","19/-1,1","1/-2,9"], ans:1, exp:"31/(-119)." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"Phân số bằng 2/5 là:", opts:["-8/20","-2/5","-8/-20","5/2"], ans:2, exp:"(-8)/(-20) = 2/5." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"a = 2/7, b = -8/7, c = 0. Thứ tự đúng:", opts:["a>b>c","a>c>b","b>a>c","b>c>a"], ans:1, exp:"a > c > b." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"16/3 viết dưới dạng hỗn số:", opts:["3 1/5","1 2/5","5 1/5","5 1/3"], ans:3, exp:"5 1/3." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Chương VI", text:"7/21 + (-9/21) bằng:", opts:["2/21","-2/21","16/21","-1/7"], ans:1, exp:"-2/21." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"-0,06 đọc là:", opts:["âm không phẩy sáu","âm không phẩy không sáu","không phẩy sáu","không phẩy không sáu"], ans:1, exp:"âm không phẩy không sáu." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"Số đối của 95/100 dạng số thập phân:", opts:["0,95","-95/100","-0,95","100/95"], ans:2, exp:"-0,95." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Chương VII", text:"Số lớn nhất trong -15,8; -11,7; -6,75; -12,3:", opts:["-15,8","-11,7","-6,75","-12,3"], ans:2, exp:"-6,75." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"Khẳng định đúng về hai tia trên hình:", opts:["Oy, Ob trùng nhau","Ox, Ob đối nhau","Ox, Oy đối nhau","Oa, Oy đối nhau"], ans:2, exp:"Ox và Oy đối nhau." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"Số đoạn thẳng trong hình vẽ:", opts:["4","6","8","10"], ans:1, exp:"6 đoạn thẳng." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"O là trung điểm PQ thì:", opts:["OP=PQ","OQ=PQ","OP>OQ","OP=OQ"], ans:3, exp:"OP = OQ." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Chương VIII", text:"H nằm giữa I, K; IH=2 cm, HK=5 cm ⇒ IK bằng:", opts:["10 cm","9 cm","7 cm","3 cm"], ans:2, exp:"7 cm." },
+          { id:"13", part:"II", type:"tf", score:1.0, topic:"Chương VII",
+            text:"Lớp 6B có 50 HS: Giỏi 16%, Khá = 175% Giỏi, còn lại TB.",
+            items:[
+              { key:"a", text:"Khá và TB chiếm 74% lớp 6B.", ans:false },
+              { key:"b", text:"Số HS giỏi là 8 HS.", ans:true },
+              { key:"c", text:"Số HS khá là 15 HS.", ans:false },
+              { key:"d", text:"Số HS trung bình chiếm 56% lớp.", ans:true }
+            ], exp:"Đáp án 606: a-S (84%), b-Đ (8), c-S (14), d-Đ (56%)." },
+          { id:"14", part:"II", type:"tf", score:1.0, topic:"Chương VIII",
+            text:"Cho hình vẽ các đường thẳng a, b, c, d:",
+            items:[
+              { key:"a", text:"A thuộc a, b, c.", ans:true },
+              { key:"b", text:"A không thuộc d.", ans:true },
+              { key:"c", text:"BC=2,1; CD=2,8 ⇒ BD=0,7.", ans:false },
+              { key:"d", text:"Thêm 3 điểm trên d ⇒ 8 đoạn thẳng.", ans:false }
+            ], exp:"Đáp án 606: a-Đ, b-Đ, c-S, d-S." },
+          { id:"15", part:"III", type:"short", score:0.5, topic:"Chương VI", text:"Tìm x biết -2/5 + (4/5)x = 3/5 (số thập phân).", ans:["1,25","1.25"], exp:"x = 5/4 = 1,25." },
+          { id:"16", part:"III", type:"short", score:0.5, topic:"Chương VII", text:"Tìm x biết -1,5x − 14x = -6,65.", ans:["0,43","0.43"], exp:"-15,5x = -6,65." },
+          { id:"17", part:"III", type:"short", score:0.5, topic:"Chương VIII", text:"OA=4, OB=6, trên BA lấy C với BC=3 ⇒ AC bằng:", ans:["1","1 cm"], exp:"1 cm." },
+          { id:"18", part:"III", type:"short", score:0.5, topic:"Thống kê", text:"400 HS, HK1 45% CLB Sử, HK2 tăng 5% so với HK1. Số TV HK2:", ans:["189","189 hs"], exp:"180 + 9 = 189." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Ứng dụng", text:"1. Tính cân nặng dưa hấu. 2. Tính số thí sinh các châu lục (tổng 152).", guide:"Dưa hấu 3 kg; Châu Á 56, Châu Âu 60, Châu Mỹ 22, Châu Phi 14." },
+          { id:"B2", part:"IV", type:"essay", score:1.0, topic:"Hình học", text:"Ox, Oy đối nhau; OA=6, OB=3; M, N trung điểm OA, OB. Tính MN.", guide:"MN = 4,5 cm." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Tính toán", text:"Tính giá trị biểu thức theo đề gốc.", guide:"Rút gọn đúng từng bước." }
+        ]
+      }
+    },
+    "7": {
+"101": {
     code: "101", title: "Mã đề 101",
     questions: [
       { id:"1", part:"I", type:"mcq", score:0.25, topic:"Chương I. Số hữu tỉ", text:"Khẳng định nào sau đây đúng về tập hợp số hữu tỉ ℚ?", opts:["Mọi số nguyên đều là số hữu tỉ.","Số 0 không phải là số hữu tỉ.","Mọi số thập phân đều là số hữu tỉ.","Số hữu tỉ không thể viết dưới dạng phân số."], ans:0, exp:"Mọi số nguyên a đều viết được dưới dạng a/1 nên đều là số hữu tỉ." },
@@ -824,8 +1068,49 @@ const EXAMS = {
       { id:"B4", part:"IV", type:"essay", score:0.5, topic:"Chương II. Số thực", text:`Tính giá trị biểu thức: ${sq("64")} · ${frac("3","8")} + (${frac("-1","2")})<sup>2</sup> − ${sq(frac("1","4"))}.`, guide:"3 + 0,25 − 0,5 = 2,75." }
     ]
   }
+    },
+    "8": {
+      "801": {
+        code: "801", title: "Mã đề 801 (Đề gốc)",
+        questions: [
+          { id:"1", part:"I", type:"mcq", score:0.25, topic:"Tam giác đồng dạng", text:"Cho ΔABC vuông tại B có ∠B = 50° (theo đề gốc) và ΔDEF vuông tại E. Khi đó số đo ∠F là:", opts:["30°","40°","50°","60°"], ans:2, exp:"Đáp án 801: C." },
+          { id:"2", part:"I", type:"mcq", score:0.25, topic:"Xác suất", text:"Rút ngẫu nhiên 1 thẻ từ 1 đến 20. Xác suất số thẻ là bình phương số tự nhiên (1, 4, 9, 16) là:", opts:["1/20","3/20","1/5","4/20"], ans:3, exp:"4/20 = 1/5 (Đáp án D)." },
+          { id:"3", part:"I", type:"mcq", score:0.25, topic:"Hình đồng dạng", text:"Các hình đồng dạng trong các hình sau là:", opts:["Hình A và hình C","Hình A và hình B","Hình B và hình C","Cả ba hình"], ans:0, exp:"Đáp án 801: A." },
+          { id:"4", part:"I", type:"mcq", score:0.25, topic:"Hàm số bậc nhất", text:"Hệ số góc của đường thẳng y = 2x − 3 là:", opts:["-3","2","3","-2"], ans:1, exp:"Đáp án 801: B." },
+          { id:"5", part:"I", type:"mcq", score:0.25, topic:"Tam giác đồng dạng", text:"Nếu ΔABC ~ ΔDEF theo tỉ số k = 2 thì ΔDEF ~ ΔABC theo tỉ số:", opts:["1/2","2","1/4","4"], ans:0, exp:"Đáp án 801: A." },
+          { id:"6", part:"I", type:"mcq", score:0.25, topic:"Phương trình bậc nhất", text:"Phương trình nào sau đây là phương trình bậc nhất một ẩn?", opts:["x² + 1 = 0","2x + y = 0","3x − 5 = 0","1/x = 2"], ans:2, exp:"Đáp án 801: C." },
+          { id:"7", part:"I", type:"mcq", score:0.25, topic:"Ứng dụng phương trình", text:"Xe 1 đến B sớm hơn xe 2 là 2 giờ. Gọi thời gian xe 1 là x (giờ) thì thời gian xe 2 là:", opts:["x − 2","x + 2","2x","x/2"], ans:1, exp:"Đáp án 801: B." },
+          { id:"8", part:"I", type:"mcq", score:0.25, topic:"Đường trung bình", text:"Tam giác ABC vuông tại A, AB=6, AC=8. M, N trung điểm AB, AC ⇒ MN bằng:", opts:["3","4","6","5"], ans:3, exp:"MN = BC/2 = 5 (Đáp án D)." },
+          { id:"9", part:"I", type:"mcq", score:0.25, topic:"Phương trình bậc nhất", text:"x = 2 là nghiệm của phương trình nào?", opts:["x + 2 = 0","2x − 4 = 0","3x = 5","x − 3 = 0"], ans:1, exp:"Đáp án 801: B." },
+          { id:"10", part:"I", type:"mcq", score:0.25, topic:"Tam giác đồng dạng", text:"ΔABC và ΔDEF có ∠B = ∠E. Cần thêm điều kiện để đồng dạng:", opts:["AB = DE","AC = DF","BC = EF","∠A = ∠D"], ans:3, exp:"Đáp án 801: D." },
+          { id:"11", part:"I", type:"mcq", score:0.25, topic:"Phương trình bậc nhất", text:"Phương trình 2x + 6 = 0 có nghiệm là:", opts:["3","6","-3","-6"], ans:2, exp:"Đáp án 801: C." },
+          { id:"12", part:"I", type:"mcq", score:0.25, topic:"Tam giác đồng dạng", text:"ΔABC ~ ΔDEF, AB = 3, DE = 6, AC = 3,15 ⇒ DF bằng:", opts:["6,3 cm","6 cm","0,7 cm","2,8 cm"], ans:0, exp:"Đáp án 801: A." },
+          { id:"B1", part:"IV", type:"essay", score:1.0, topic:"Thống kê & Xác suất", text:"a) Bóng đá 16, Cầu lông 10, Bóng chuyền 8, Bóng bàn 6. Bóng đá chiếm bao nhiêu %? b) Gieo xúc xắc 50 lần, tính xác suất thực nghiệm mặt chia hết cho 3.", guide:"a) 16/40 = 40% (0,5đ); b) 16/50 = 8/25 (0,5đ)." },
+          { id:"B2", part:"IV", type:"essay", score:1.5, topic:"Phương trình", text:"a) Giải phương trình bậc nhất một ẩn. b) Tính giá trị biểu thức theo điều kiện cho trước.", guide:"Trình bày đủ bước giải (0,75đ/ý)." },
+          { id:"B3", part:"IV", type:"essay", score:1.0, topic:"Ứng dụng phương trình", text:"Tổ may kế hoạch 12 áo/ngày, thực tế 13 áo/ngày, hoàn thành sớm 2 ngày. Tính số ngày theo kế hoạch.", guide:"12x = 13(x − 2) ⇒ x = 26 ngày." },
+          { id:"B4", part:"IV", type:"essay", score:2.5, topic:"Tam giác đồng dạng", text:"Cho ΔABC vuông tại A, AH ⊥ BC. a) Chứng minh đồng dạng. b) Chứng minh hệ thức. c) Tính độ dài đoạn thẳng.", guide:"Theo đáp án 801 (2,5đ)." },
+          { id:"B5", part:"IV", type:"essay", score:1.0, topic:"Thực tế", text:"Đo chiều cao cây phi lao bằng cọc vuông góc mặt đất (Hình 1).", guide:"Áp dụng tam giác đồng dạng tính chiều cao cây (1,0đ)." }
+        ]
+      }
+    }
+  }
 };
 
+function getExamBySelection(subject, grade, code) {
+  const gMap = EXAM_BANK[subject];
+  if (!gMap) return null;
+  const cMap = gMap[String(grade)];
+  if (!cMap) return null;
+  return cMap[String(code)] || null;
+}
+
+function getExamCodesForSelection(subject, grade) {
+  const gMap = EXAM_BANK[subject];
+  if (!gMap) return [];
+  const cMap = gMap[String(grade)];
+  if (!cMap) return [];
+  return Object.keys(cMap);
+}
 // ========== STORAGE KEYS & STATE ==========
 const K_CFG = "aist_toan7_cfg_v1";
 const K_SAVE = "aist_toan7_save_v1";
@@ -871,10 +1156,18 @@ function updateSelectedExamMeta() {
   const subject = $("inSubject").value;
   const grade = $("inGrade").value;
   $("metaSubjectGrade").textContent = `${subject} – Lớp ${grade}`;
-  const available = subject === "Toán" && grade === "7";
+  const codes = getExamCodesForSelection(subject, grade);
+  const available = codes.length > 0;
+  if (available) {
+    const prev = $("inCode").value;
+    $("inCode").innerHTML = codes.map(c => `<option value="${c}">${EXAM_BANK[subject][String(grade)][c].title}</option>`).join("");
+    if (codes.includes(prev)) $("inCode").value = prev;
+  } else {
+    $("inCode").innerHTML = `<option value="">Chưa có mã đề</option>`;
+  }
   $("examAvailabilityNote").textContent = available
-    ? "Đã có ngân hàng đề Toán lớp 7 (các mã đề 101–104). Bạn có thể bắt đầu làm bài."
-    : `Chưa có bộ đề ${subject} lớp ${grade}. Giáo viên cần tải đề và đáp án của môn/khối này lên kho nguồn đề trước khi học sinh làm bài. Hệ thống không dùng nhầm câu hỏi Toán 7 cho môn hoặc khối khác.`;
+    ? `Đã có ngân hàng đề ${subject} lớp ${grade} (mã đề: ${codes.join(", ")}). Bạn có thể bắt đầu làm bài.`
+    : `Chưa có bộ đề ${subject} lớp ${grade}. Giáo viên cần tải đề và đáp án của môn/khối này lên kho nguồn đề trước khi học sinh làm bài.`;
   $("inCode").disabled = !available;
   $("btnStart").disabled = !available;
   $("btnStart").style.opacity = available ? "1" : ".55";
@@ -900,13 +1193,14 @@ $("btnStart").onclick = () => {
   }
   const subject = $("inSubject").value;
   const grade = $("inGrade").value;
-  if (!(subject === "Toán" && grade === "7")) {
+  const code = $("inCode").value;
+  const examObj = getExamBySelection(subject, grade, code);
+  if (!examObj) {
     alert(`Hiện chưa có ngân hàng đề ${subject} lớp ${grade}. Vui lòng chọn môn/khối đã có đề hoặc chờ giáo viên tải bộ đề tương ứng.`);
     return;
   }
-  const code = $("inCode").value;
   const mode = $("inMode").value;
-  let qs = JSON.parse(JSON.stringify(EXAMS[code].questions));
+  let qs = JSON.parse(JSON.stringify(examObj.questions));
 
   if (cfg.shuffleQ) {
     const parts = ["I","II","III","IV"];
@@ -1164,7 +1458,7 @@ function submitExam(autoTimeout) {
   const rec = {
     id: Date.now(),
     date: new Date().toLocaleString("vi-VN"),
-    name: state.name, cls: state.cls, code: state.code, mode: state.mode,
+    name: state.name, cls: state.cls, subject: state.subject || "Toán", grade: state.grade || "7", code: state.code, mode: state.mode,
     autoScore, essayScore: null, totalScore: autoScore,
     correctCnt, wrongCnt, skipCnt, elapsedSec, autoTimeout,
     answers: state.answers, detail, topicWrong
@@ -1291,7 +1585,8 @@ function renderHistory() {
 window.openGrade = (idx) => {
   gradingIdx = idx;
   const r = historyList[idx];
-  const qs = EXAMS[r.code].questions.filter(q => q.type === "essay");
+  const exObj = getExamBySelection(r.subject || "Toán", r.grade || (String(r.code).startsWith("6") ? "6" : String(r.code).startsWith("8") ? "8" : "7"), r.code);
+  const qs = (exObj ? exObj.questions : []).filter(q => q.type === "essay");
   $("gradeTitle").textContent = `Chấm tự luận: ${r.name} (${r.cls}) – Mã ${r.code}`;
   $("gradeBody").innerHTML = qs.map(q => `
     <div style="margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:8px;">
