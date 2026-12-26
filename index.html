@@ -247,6 +247,31 @@
     .card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
     body { background: #fff; color: #000; }
   }
+
+  .math-toolbar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .math-chip {
+    padding:4px 9px; font-size:0.84rem; border-radius:6px;
+    border:1px solid var(--border); background:var(--surface-2); cursor:pointer; font-weight:600;
+  }
+  .math-chip:hover { border-color:var(--primary); background:var(--primary-light); color:var(--primary); }
+  .essay-split { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:stretch; }
+  @media (max-width:760px) { .essay-split { grid-template-columns:1fr; } }
+  .math-preview-box {
+    border:1.5px dashed var(--border); border-radius:var(--radius-sm);
+    background:var(--surface-2); padding:12px; min-height:145px; overflow-y:auto;
+  }
+  .photo-thumbs { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .photo-thumb {
+    position:relative; border:1px solid var(--border); border-radius:8px;
+    overflow:hidden; width:130px; background:var(--surface-2);
+  }
+  .photo-thumb img { width:100%; height:92px; object-fit:cover; display:block; }
+  .photo-thumb .cap { font-size:0.74rem; padding:4px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .photo-thumb button {
+    position:absolute; top:4px; right:4px; border:none; border-radius:50%;
+    width:22px; height:22px; background:rgba(185,28,28,0.9); color:#fff; font-size:0.75rem; cursor:pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -1304,11 +1329,97 @@ function updateTimerDisplay() {
   $("timerBox").classList.toggle("urgent", s <= 300);
 }
 
+
+// ========== MATH LIVE PREVIEW & PAPER PHOTO HELPERS ==========
+const MATH_TOKENS = [
+  { label:"Phân số a/b", ins:"\\frac{a}{b}" },
+  { label:"Căn bậc hai √", ins:"\\sqrt{x}" },
+  { label:"Lũy thừa x^n", ins:"x^{n}" },
+  { label:"Chỉ số a_n", ins:"a_{n}" },
+  { label:"∠ Góc", ins:"∠" },
+  { label:"⊥ Vuông góc", ins:"⊥" },
+  { label:"∥ Song song", ins:"∥" },
+  { label:"Δ Tam giác", ins:"Δ" },
+  { label:"π", ins:"π" },
+  { label:"≤", ins:"≤" },
+  { label:"≥", ins:"≥" },
+  { label:"≠", ins:"≠" },
+  { label:"≈", ins:"≈" },
+  { label:"∈", ins:"∈" },
+  { label:"⇒", ins:"⇒" }
+];
+
+function renderMathPreview(raw) {
+  let s = safeText(raw || "");
+  if (!s.trim()) return `<em style="color:var(--text-muted)">Bản xem trước công thức sẽ hiển thị ngay tại đây...</em>`;
+  // Convert \frac{a}{b} -> stacked fraction
+  s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`);
+  // Convert \sqrt{x} -> full-coverage radical
+  s = s.replace(/\\sqrt\{([^{}]+)\}/g, (_, x) => `<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-val">${x}</span></span>`);
+  // Convert ^{n} or ^n -> superscript
+  s = s.replace(/\^\{([^{}]+)\}/g, (_, p) => `<sup>${p}</sup>`);
+  s = s.replace(/\^([0-9a-zA-Z+-]+)/g, (_, p) => `<sup>${p}</sup>`);
+  // Convert _{n} -> subscript
+  s = s.replace(/_\{([^{}]+)\}/g, (_, p) => `<sub>${p}</sub>`);
+  s = s.replace(/\n/g, "<br>");
+  return s;
+}
+
+window.insertMathToken = (qid, token) => {
+  const ta = document.getElementById(`essayTa_${qid}`);
+  if (!ta) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+  const caret = start + token.length;
+  ta.focus();
+  ta.setSelectionRange(caret, caret);
+  setTextAns(qid, ta.value);
+  const pv = document.getElementById(`mathPreview_${qid}`);
+  if (pv) pv.innerHTML = renderMathPreview(ta.value);
+};
+
+window.handleEssayPhotos = async (qid, files) => {
+  if (!files || !files.length) return;
+  state.essayPhotos = state.essayPhotos || {};
+  const list = state.essayPhotos[qid] || [];
+  for (const f of [...files]) {
+    if (f.size > 4 * 1024 * 1024) {
+      alert(`Ảnh "${f.name}" vượt quá 4MB, vui lòng chọn ảnh nhẹ hơn.`);
+      continue;
+    }
+    const dataUrl = await new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = rej;
+      r.readAsDataURL(f);
+    });
+    list.push({ name: f.name, dataUrl });
+  }
+  state.essayPhotos[qid] = list;
+  saveState();
+  renderNav();
+  renderQuestion();
+};
+
+window.removeEssayPhoto = (qid, idx) => {
+  if (!state.essayPhotos || !state.essayPhotos[qid]) return;
+  state.essayPhotos[qid].splice(idx, 1);
+  saveState();
+  renderNav();
+  renderQuestion();
+};
+
 function isAnswered(q) {
   const a = state.answers[q.id];
   if (q.type === "mcq") return a !== undefined && a !== null;
   if (q.type === "tf") return a && Object.keys(a).length === 4;
-  if (q.type === "short" || q.type === "essay") return typeof a === "string" && a.trim().length > 0;
+  if (q.type === "short") return typeof a === "string" && a.trim().length > 0;
+  if (q.type === "essay") {
+    const hasTxt = typeof a === "string" && a.trim().length > 0;
+    const hasImg = !!(state.essayPhotos && state.essayPhotos[q.id] && state.essayPhotos[q.id].length);
+    return hasTxt || hasImg;
+  }
   return false;
 }
 
@@ -1379,8 +1490,36 @@ function renderQuestion() {
     html += `<div class="field"><label>Nhập kết quả cuối cùng:</label>
       <input type="text" value="${ans || ""}" placeholder="Ví dụ: 3,14 hoặc 9" oninput="setTextAns('${q.id}', this.value)"></div>`;
   } else if (q.type === "essay") {
-    html += `<div class="field"><label>Trình bày lời giải chi tiết (sẽ chuyển giáo viên chấm):</label>
-      <textarea rows="6" placeholder="Nhập các bước giải của em tại đây..." oninput="setTextAns('${q.id}', this.value)">${ans || ""}</textarea></div>`;
+    const photos = (state.essayPhotos && state.essayPhotos[q.id]) || [];
+    const chips = MATH_TOKENS.map(t => `<button type="button" class="math-chip" onclick="insertMathToken('${q.id}','${t.ins.replace(/\\/g,"\\\\")}')">${t.label}</button>`).join("");
+    html += `
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <label style="margin:0;">Trình bày lời giải chi tiết (có thể gõ công thức hoặc chụp ảnh bài làm trên giấy):</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('essayTa_${q.id}').focus()">∑ Nhập công thức</button>
+            <label class="btn btn-sm btn-primary" style="cursor:pointer;margin:0;">
+              📷 Chụp / Tải ảnh bài làm trên giấy
+              <input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="handleEssayPhotos('${q.id}', this.files)">
+            </label>
+          </div>
+        </div>
+        <div class="math-toolbar">${chips}</div>
+        <div class="essay-split">
+          <textarea id="essayTa_${q.id}" rows="6" placeholder="Ví dụ: \\frac{2}{3} + \\sqrt{36} = ..." oninput="setTextAns('${q.id}', this.value);document.getElementById('mathPreview_${q.id}').innerHTML=renderMathPreview(this.value)">${safeText(ans || "")}</textarea>
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Xem trước công thức trực tiếp:</div>
+            <div id="mathPreview_${q.id}" class="math-preview-box">${renderMathPreview(ans || "")}</div>
+          </div>
+        </div>
+        ${photos.length ? `<div class="photo-thumbs">` + photos.map((p, idx) => `
+          <div class="photo-thumb">
+            <img src="${p.dataUrl}" alt="${safeText(p.name)}">
+            <div class="cap">${safeText(p.name)}</div>
+            <button type="button" title="Xóa ảnh" onclick="removeEssayPhoto('${q.id}', ${idx})">×</button>
+          </div>
+        `).join("") + `</div>` : `<div style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Chưa có ảnh bài làm trên giấy nào được đính kèm.</div>`}
+      </div>`;
   }
 
   $("qBody").innerHTML = html;
@@ -1491,7 +1630,7 @@ function submitExam(autoTimeout) {
     name: state.name, cls: state.cls, subject: state.subject || "Toán", grade: state.grade || "7", code: state.code, mode: state.mode,
     autoScore, essayScore: null, totalScore: autoScore,
     correctCnt, wrongCnt, skipCnt, elapsedSec, autoTimeout,
-    answers: state.answers, detail, topicWrong
+    answers: state.answers, essayPhotos: state.essayPhotos || {}, detail, topicWrong
   };
   lastResult = rec;
   historyList.unshift(rec);
@@ -1697,7 +1836,8 @@ window.openGrade = (idx) => {
     <div style="margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:8px;">
       <div><strong>Bài ${q.id.slice(1)} (${q.score}đ):</strong> ${q.text}</div>
       <div style="margin:6px 0;padding:8px;background:var(--surface-2);border-radius:6px;font-size:0.9rem;">
-        <strong>Bài làm HS:</strong> ${(r.answers && r.answers[q.id]) ? r.answers[q.id] : "<em>(Để trống)</em>"}
+        <strong>Bài làm HS:</strong> ${(r.answers && r.answers[q.id]) ? renderMathPreview(r.answers[q.id]) : "<em>(Để trống)</em>"}
+        ${(r.essayPhotos && r.essayPhotos[q.id] && r.essayPhotos[q.id].length) ? `<div class="photo-thumbs">` + r.essayPhotos[q.id].map(p => `<div class="photo-thumb"><a href="${p.dataUrl}" target="_blank"><img src="${p.dataUrl}" alt="${safeText(p.name)}"></a><div class="cap">${safeText(p.name)}</div></div>`).join("") + `</div>` : ""}
       </div>
       <div style="font-size:0.83rem;color:var(--text-muted);">Gợi ý chấm: ${q.guide}</div>
     </div>`).join("") + `
