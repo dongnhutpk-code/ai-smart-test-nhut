@@ -471,8 +471,20 @@
             <select id="cfgRetake"><option value="1">Cho phép</option><option value="0">Không cho phép</option></select>
           </div>
         </div>
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field">
+            <label>Đổi mã PIN giáo viên (mặc định 2026)</label>
+            <input type="password" id="cfgTeacherPin" placeholder="Nhập mã PIN mới nếu muốn đổi">
+          </div>
+          <div class="field">
+            <label>Link gửi cho học sinh (ẩn mục Giáo viên & Kho đề)</label>
+            <input type="text" id="studentShareUrl" readonly value="https://dongnhutpk-code.github.io/ai-smart-test-nhut/?role=student">
+          </div>
+        </div>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnSaveCfg">💾 Lưu cấu hình</button>
+          <button class="btn btn-sm" id="btnCopyStudentLink">📋 Copy link học sinh</button>
+          <button class="btn btn-sm" id="btnLockTeacher">🔒 Khóa lại chế độ GV</button>
           <span id="cfgMsg" style="color:var(--success);font-weight:600;align-self:center;"></span>
         </div>
       </div>
@@ -555,6 +567,24 @@
     </div>
   </section>
 </main>
+
+
+<!-- Teacher PIN Modal -->
+<div id="pinModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>Xác thực khu vực Giáo viên</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:10px;">Nhập mã PIN giáo viên để mở đầy đủ chức năng (Thiết lập, Bài làm & Chấm tự luận, Thống kê, Kho nguồn đề, Ma trận).</p>
+    <div class="field">
+      <label for="inTeacherPin">Mã PIN</label>
+      <input id="inTeacherPin" type="password" placeholder="Mặc định: 2026">
+    </div>
+    <div id="pinError" style="color:var(--danger);font-size:0.86rem;margin-top:6px;"></div>
+    <div class="modal-actions">
+      <button class="btn" id="pinCancel">Hủy</button>
+      <button class="btn btn-primary" id="pinOk">Mở khu vực Giáo viên</button>
+    </div>
+  </div>
+</div>
 
 <!-- Confirm Modal -->
 <div id="confirmModal" class="modal-backdrop hidden">
@@ -1531,7 +1561,73 @@ $("btnRetake").onclick = () => showView("viewStart");
 $("btnResCSV").onclick = () => { if (lastResult) downloadCSV([lastResult], `ketqua_${lastResult.name.replace(/\s+/g,"_")}.csv`); };
 
 // ========== TEACHER DASHBOARD ==========
-$("btnTeacherNav").onclick = () => { loadCfgUI(); renderHistory(); renderTeacherStats(); showView("viewTeacher"); };
+
+// ========== ROLE MODE (STUDENT vs TEACHER) ==========
+const K_TEACHER_PIN = "aist_teacher_pin_v1";
+const K_TEACHER_UNLOCKED = "aist_teacher_unlocked_v1";
+let teacherUnlocked = sessionStorage.getItem(K_TEACHER_UNLOCKED) === "1";
+
+function isStudentLinkMode() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("role") === "student" || params.get("mode") === "student";
+}
+
+function applyRoleVisibility() {
+  const studentLink = isStudentLinkMode();
+  const btnTeacher = $("btnTeacherNav");
+  if (studentLink && !teacherUnlocked) {
+    btnTeacher.classList.add("hidden");
+    // Hide teacher tabs/panels if somehow shown
+    if (!$("viewTeacher").classList.contains("hidden")) {
+      showView("viewStart");
+    }
+  } else {
+    btnTeacher.classList.remove("hidden");
+    btnTeacher.textContent = teacherUnlocked ? "👨‍🏫 Giáo viên (Đã mở)" : "👨‍🏫 Giáo viên";
+  }
+}
+
+function openTeacherDashboard() {
+  loadCfgUI();
+  renderHistory();
+  renderTeacherStats();
+  if (sourceDb) renderSources();
+  showView("viewTeacher");
+}
+
+function getTeacherPin() {
+  return localStorage.getItem(K_TEACHER_PIN) || "2026";
+}
+
+function requestTeacherAccess() {
+  if (teacherUnlocked) {
+    openTeacherDashboard();
+    return;
+  }
+  $("inTeacherPin").value = "";
+  $("pinError").textContent = "";
+  $("pinModal").classList.remove("hidden");
+  setTimeout(() => $("inTeacherPin").focus(), 50);
+}
+
+$("pinCancel").onclick = () => $("pinModal").classList.add("hidden");
+$("pinOk").onclick = () => {
+  const entered = $("inTeacherPin").value.trim();
+  if (entered === getTeacherPin()) {
+    teacherUnlocked = true;
+    sessionStorage.setItem(K_TEACHER_UNLOCKED, "1");
+    $("pinModal").classList.add("hidden");
+    applyRoleVisibility();
+    openTeacherDashboard();
+  } else {
+    $("pinError").textContent = "Mã PIN không đúng. Vui lòng thử lại.";
+  }
+};
+$("inTeacherPin").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("pinOk").click();
+});
+
+$("btnTeacherNav").onclick = () => { requestTeacherAccess(); };
 $("btnTeacherBack").onclick = () => { refreshStartMeta(); showView("viewStart"); };
 $("btnHomeNav").onclick = () => { refreshStartMeta(); showView("viewStart"); };
 
@@ -1551,6 +1647,10 @@ function loadCfgUI() {
   $("cfgShuffleOpt").value = cfg.shuffleOpt ? "1" : "0";
   $("cfgShowSol").value = cfg.showSol ? "1" : "0";
   $("cfgRetake").value = cfg.retake ? "1" : "0";
+  if ($("studentShareUrl")) {
+    const base = window.location.href.split("?")[0];
+    $("studentShareUrl").value = `${base}?role=student`;
+  }
 }
 $("btnSaveCfg").onclick = () => {
   cfg = {
@@ -1562,6 +1662,11 @@ $("btnSaveCfg").onclick = () => {
     retake: $("cfgRetake").value === "1"
   };
   localStorage.setItem(K_CFG, JSON.stringify(cfg));
+  const newPin = $("cfgTeacherPin").value.trim();
+  if (newPin) {
+    localStorage.setItem(K_TEACHER_PIN, newPin);
+    $("cfgTeacherPin").value = "";
+  }
   $("cfgMsg").textContent = "✓ Đã lưu cấu hình!";
   setTimeout(() => $("cfgMsg").textContent = "", 2500);
 };
@@ -1716,6 +1821,23 @@ $("btnAddSources").onclick=async()=>{
 ["srcSearch","srcFilterYear","srcFilterGrade","srcFilterType"].forEach(id=>$(id).addEventListener(id==="srcSearch"?"input":"change",renderSources));
 $("btnExportSources").onclick=async()=>{const all=await getAllSources();const docs=[];for(const x of all){const bytes=new Uint8Array(await x.blob.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const {blob,...meta}=x;docs.push({...meta,dataBase64:btoa(binary)});}const backup={app:"AI SMART TEST-Nhựt",version:1,exportedAt:new Date().toISOString(),documents:docs};const out=new Blob([JSON.stringify(backup)],{type:"application/json"});const url=URL.createObjectURL(out);const a=document.createElement("a");a.href=url;a.download="sao_luu_day_du_kho_nguon_de.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 $("srcImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=="AI SMART TEST-Nhựt"||!Array.isArray(data.documents))throw Error("Sai định dạng");if(!confirm(`Khôi phục ${data.documents.length} tài liệu vào kho trên thiết bị này? Tài liệu trùng ID sẽ được cập nhật.`))return;for(const x of data.documents){const raw=atob(x.dataBase64||"");const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const {dataBase64,...meta}=x;await putSource({...meta,blob:new Blob([bytes],{type:x.mime||"application/octet-stream"})});}await renderSources();alert(`Đã khôi phục ${data.documents.length} tài liệu.`)}catch(err){alert("Không thể khôi phục: tệp sao lưu không hợp lệ hoặc bị lỗi.")}finally{e.target.value=""}};
+
+$("btnCopyStudentLink").onclick = () => {
+  const base = window.location.href.split("?")[0];
+  const url = `${base}?role=student`;
+  $("studentShareUrl").value = url;
+  navigator.clipboard?.writeText(url).catch(() => {});
+  $("cfgMsg").textContent = "✓ Đã copy link học sinh!";
+  setTimeout(() => $("cfgMsg").textContent = "", 2500);
+};
+$("btnLockTeacher").onclick = () => {
+  teacherUnlocked = false;
+  sessionStorage.removeItem(K_TEACHER_UNLOCKED);
+  applyRoleVisibility();
+  showView("viewStart");
+};
+applyRoleVisibility();
+
 openSourceDB().then(renderSources).catch(()=>{const el=$("sourceTableWrap");if(el)el.innerHTML='<p class="feedback-box feedback-err">Trình duyệt không hỗ trợ IndexedDB hoặc không cho phép lưu trữ tại chế độ hiện tại.</p>'});
 
 </script>
